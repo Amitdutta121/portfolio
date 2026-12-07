@@ -130,6 +130,16 @@ export const projectsData = [
     category: "AI Systems",
   },
   {
+    title: "VisionPsy2: Independent Evaluation",
+    slug: "visionpsy2-eval",
+    description:
+        "Independent local evaluation of two sub-1B vision-language models against the Qwen3.5-0.8B base they were built from: seven benchmarks, 9,845 questions per model. The 850M beat its base on six of seven, but lost 7.9 points on open-ended counting.",
+    tags: ["LLM Evaluation", "Vision-Language Models", "llama.cpp", "Python"],
+    imageUrl: undefined,
+    links: {},
+    category: "Machine Learning",
+  },
+  {
     title: "Multimodal Knowledge Distillation for VQA",
     slug: "multimodal-kd-vqa",
     description:
