@@ -11,6 +11,7 @@ import TrafficAnomalyDetectionContent from "./traffic-anomaly-detection";
 import BanglaGraphemePredictionContent from "./bangla-grapheme-prediction";
 import FoodRecommendationSystemContent from "./food-recommendation-system";
 import RlTradingContent from "./rl-trading";
+import VisionPsy2EvalContent from "./visionpsy2-eval";
 
 export const projectContent: Record<string, ComponentType> = {
   "universal-adaptive-trainer": UniversalAdaptiveTrainerContent,
@@ -25,4 +26,5 @@ export const projectContent: Record<string, ComponentType> = {
   "bangla-grapheme-prediction": BanglaGraphemePredictionContent,
   "food-recommendation-system": FoodRecommendationSystemContent,
   "rl-trading": RlTradingContent,
+  "visionpsy2-eval": VisionPsy2EvalContent,
 };
