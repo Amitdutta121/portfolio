@@ -130,13 +130,15 @@ export const projectsData = [
     category: "AI Systems",
   },
   {
-    title: "VisionPsy2: Independent Evaluation",
+    title: "Teaching a 0.8B Vision Model to Click",
     slug: "visionpsy2-eval",
     description:
-        "Independent local evaluation of two sub-1B vision-language models against the Qwen3.5-0.8B base they were built from: seven benchmarks, 9,845 questions per model. The 850M beat its base on six of seven, but lost 7.9 points on open-ended counting.",
-    tags: ["LLM Evaluation", "Vision-Language Models", "llama.cpp", "Python"],
+        "Trained a 0.8B vision-language model to find the right place to click on a screenshot, using supervised fine-tuning and reinforcement learning (GRPO) on one RTX 3080. ScreenSpot-v2 accuracy rose from 72.6% to 81.7%, with no significant drop on seven general vision benchmarks.",
+    tags: ["GRPO", "Computer Use", "Vision-Language Models", "LoRA", "PyTorch", "LLM Evaluation"],
     imageUrl: undefined,
-    links: {},
+    links: {
+      github: "https://github.com/Amitdutta121/gui-grounding-rl",
+    },
     category: "Machine Learning",
   },
   {
