@@ -10,6 +10,9 @@ import { cardSurface, chipClassName, primaryPillLink, secondaryPillLink } from "
 
 type ProjectProps = (typeof projectsData)[number];
 
+// Keep the tag list to about one row so every card stays compact.
+const MAX_TAGS = 3;
+
 const linkLabelMap: Record<string, string> = {
   github: "GitHub",
   paper: "Paper",
@@ -49,7 +52,7 @@ export default function Project({
     if (!box || !text || expanded) return;
     const measure = () => {
       const lineHeight = parseFloat(getComputedStyle(text).lineHeight) || 26;
-      const fit = Math.max(2, Math.floor(box.clientHeight / lineHeight));
+      const fit = Math.max(1, Math.floor(box.clientHeight / lineHeight));
       const needed = Math.round(text.scrollHeight / lineHeight);
       setLines(fit);
       setOverflowing(needed > fit);
@@ -70,7 +73,7 @@ export default function Project({
       className="group h-full"
     >
       <section
-        className={`${cardSurface} flex ${expanded ? "min-h-[38rem]" : "h-[38rem]"} max-w-[42rem] flex-col overflow-hidden dark:text-white`}
+        className={`${cardSurface} flex ${expanded ? "min-h-[30rem]" : "h-[30rem]"} max-w-[42rem] flex-col overflow-hidden dark:text-white`}
       >
         {imageUrl ? (
           <Link
@@ -97,7 +100,7 @@ export default function Project({
         )}
 
         <div className="flex min-h-0 flex-1 flex-col p-6">
-          <h3 className="shrink-0 text-2xl font-semibold leading-snug">
+          <h3 className="shrink-0 text-xl font-semibold leading-snug line-clamp-2" title={title}>
             <Link href={`/projects/${slug}`} className="hover:underline">
               {title}
             </Link>
@@ -134,8 +137,8 @@ export default function Project({
             </button>
           )}
 
-          <ul className="mt-5 flex shrink-0 flex-wrap gap-2">
-            {tags.map((tag, index) => (
+          <ul className="mt-4 flex shrink-0 flex-wrap gap-2">
+            {tags.slice(0, MAX_TAGS).map((tag, index) => (
               <li
                 className={chipClassName}
                 key={index}
@@ -143,9 +146,14 @@ export default function Project({
                 {tag}
               </li>
             ))}
+            {tags.length > MAX_TAGS && (
+              <li className={chipClassName} title={tags.slice(MAX_TAGS).join(", ")}>
+                +{tags.length - MAX_TAGS}
+              </li>
+            )}
           </ul>
 
-          <div className="mt-6 flex shrink-0 flex-wrap gap-2 pt-2">
+          <div className="mt-5 flex shrink-0 flex-wrap gap-2">
             <Link href={`/projects/${slug}`} className={secondaryPillLink}>
               View details
               <FiArrowRight className="ml-1.5 text-[0.8rem]" />
