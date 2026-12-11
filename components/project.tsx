@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projectsData } from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,6 +35,31 @@ export default function Project({
   const scaleProgess = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
   const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
+  // Cards share one fixed height; the description takes whatever room is left,
+  // clamped to whole lines, with "See more" when it does not fit.
+  const descBoxRef = useRef<HTMLDivElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [lines, setLines] = useState<number | null>(null);
+  const [overflowing, setOverflowing] = useState(false);
+
+  useEffect(() => {
+    const box = descBoxRef.current;
+    const text = descRef.current;
+    if (!box || !text || expanded) return;
+    const measure = () => {
+      const lineHeight = parseFloat(getComputedStyle(text).lineHeight) || 26;
+      const fit = Math.max(2, Math.floor(box.clientHeight / lineHeight));
+      const needed = Math.round(text.scrollHeight / lineHeight);
+      setLines(fit);
+      setOverflowing(needed > fit);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [expanded, description]);
+
   return (
     <motion.div
       ref={ref}
@@ -45,12 +70,12 @@ export default function Project({
       className="group h-full"
     >
       <section
-        className={`${cardSurface} flex h-full max-w-[42rem] flex-col overflow-hidden dark:text-white`}
+        className={`${cardSurface} flex ${expanded ? "min-h-[38rem]" : "h-[38rem]"} max-w-[42rem] flex-col overflow-hidden dark:text-white`}
       >
         {imageUrl ? (
           <Link
             href={`/projects/${slug}`}
-            className="relative block h-52 overflow-hidden bg-gray-100 dark:bg-white/5"
+            className="relative block h-40 shrink-0 overflow-hidden bg-gray-100 dark:bg-white/5"
           >
             <Image
               src={imageUrl}
@@ -71,17 +96,45 @@ export default function Project({
           </div>
         )}
 
-        <div className="flex flex-1 flex-col p-6">
-          <h3 className="text-2xl font-semibold leading-snug">
+        <div className="flex min-h-0 flex-1 flex-col p-6">
+          <h3 className="shrink-0 text-2xl font-semibold leading-snug">
             <Link href={`/projects/${slug}`} className="hover:underline">
               {title}
             </Link>
           </h3>
-          <p className="mt-3 leading-relaxed text-gray-700 dark:text-white/70">
-            {description}
-          </p>
+          <div
+            ref={descBoxRef}
+            className={expanded ? "mt-3" : "mt-3 min-h-0 flex-1 overflow-hidden"}
+          >
+            <p
+              ref={descRef}
+              className="leading-relaxed text-gray-700 dark:text-white/70"
+              style={
+                expanded || lines === null
+                  ? undefined
+                  : {
+                      display: "-webkit-box",
+                      WebkitBoxOrient: "vertical",
+                      WebkitLineClamp: lines,
+                      overflow: "hidden",
+                    }
+              }
+            >
+              {description}
+            </p>
+          </div>
+          {(overflowing || expanded) && (
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+              className="mt-1 self-start text-sm font-semibold text-gray-900 underline-offset-4 hover:underline dark:text-white"
+            >
+              {expanded ? "See less" : "See more"}
+            </button>
+          )}
 
-          <ul className="mt-5 flex flex-wrap gap-2">
+          <ul className="mt-5 flex shrink-0 flex-wrap gap-2">
             {tags.map((tag, index) => (
               <li
                 className={chipClassName}
@@ -92,7 +145,7 @@ export default function Project({
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-2 pt-2 sm:mt-auto">
+          <div className="mt-6 flex shrink-0 flex-wrap gap-2 pt-2">
             <Link href={`/projects/${slug}`} className={secondaryPillLink}>
               View details
               <FiArrowRight className="ml-1.5 text-[0.8rem]" />
