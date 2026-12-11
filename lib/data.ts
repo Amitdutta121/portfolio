@@ -231,9 +231,8 @@ export const projectsData = [
     tags: ["React Native", "Spring Boot", "Firebase", "Stripe", "Google Cloud Pub/Sub", "CI/CD"],
     imageUrl: sharebikeImg,
     links: {
-      android: "https://play.google.com/store/apps/details?id=com.sweetitech.tradesworth",
-      ios: "https://apps.apple.com/sg/app/twg-hr/id1443884835",
-      github: "https://github.com/Amitdutta121/sharebike-app",
+      android: "https://play.google.com/store/apps/details?id=com.sharebike.android&hl=en-US",
+      ios: "https://apps.apple.com/us/app/sharebike-bike-sharing/id1500884837",
     },
     category: "Mobile",
   },
