@@ -14,6 +14,16 @@ import {
 const publications = [
   {
     title:
+      "Evaluating LLM Generated Feedback in Adaptive Training for Nautical Rules of the Road",
+    authors: "Amit Dutta and Sushil J. Louis",
+    venue: "International Conference on Human-Computer Interaction (HCII 2027)",
+    details: "Springer. Accepted.",
+    year: "2027",
+    // TODO(real): accepted, not yet published — replace with the chapter link once live.
+    link: "https://scholar.google.com/citations?user=V9jpKdUAAAAJ&hl=en",
+  },
+  {
+    title:
       "Weakness Adaptation in Adaptive Training for Nautical Rules of the Road",
     authors: "Amit Dutta and Sushil J. Louis",
     venue:
