@@ -38,15 +38,15 @@ export const links = [
 
 export const experiencesData = [
   {
-    title: "Research Assistant & PhD Student",
+    title: "Graduate Research Assistant & PhD Student",
     location: "University of Nevada, Reno",
     description:
-        "Pursuing a PhD in adaptive learning systems focused on combining machine learning and evolutionary computing. Developed neural network–based algorithms for personalized training.",
+        "PhD research on adaptive training: proposed the Neuro Adaptive Trainer (NAT), which models each student's weaknesses and adapts training to them, then built the Universal Adaptive Trainer, an LLM-agent tutoring platform deployed at UNR.",
     icon: React.createElement(LuGraduationCap),
     date: "2023 – Present",
   },
   {
-    title: "Senior Software Engineer",
+    title: "Software Engineer",
     location: "Brainstation23, Dhaka",
     description:
         "Led development of Sharebike, a white-label bike-sharing app using React Native, Firebase, Stripe, and CodePush. Implemented Stripe for in-app payments. Built web apps with React and managed CI/CD pipelines using Fastlane and CircleCI. Also developed and maintained a microservice-based backend using Java Spring Boot. Mentored junior developers and created internal libraries to streamline development.",
@@ -94,7 +94,7 @@ export const projectsData = [
     category: "Research",
   },
   {
-    title: "NAT & NAT-LLM: Adaptive Training + AI Feedback",
+    title: "Neuro Adaptive Trainer (NAT) & NAT-LLM: Adaptive Training + AI Feedback",
     slug: "nat-nat-llm",
     description:
         "NAT is a domain-agnostic, multi-parameter adaptive training algorithm that selects each learner's next activity from performance, weaknesses, and cognitive load; NAT-LLM generates after-action feedback from expert-written examples. Applied in a Unity-based naval simulator: NAT statistically outperformed non-adaptive training, and NAT-LLM reached 98% agreement with expert evaluations.",
@@ -194,7 +194,7 @@ export const projectsData = [
     tags: ["PyTorch", "SEResNeXt", "Computer Vision", "Kaggle"],
     imageUrl: undefined,
     links: {
-      github: "https://www.kaggle.com/code/amitdutta121/bengali-seresnext-training-with-pytorch",
+      web: "https://www.kaggle.com/code/amitdutta121/bengali-seresnext-training-with-pytorch",
     },
     category: "Machine Learning",
   },
@@ -211,7 +211,7 @@ export const projectsData = [
     category: "Machine Learning",
   },
   {
-    title: "RAFT: Rule-Adaptive Feedback Trainer",
+    title: "RAFT: Rules of the Road Adaptive Fleet Trainer",
     slug: "raft",
     description:
         "Implemented a rule-based system that adjusts scenario difficulty based on student performance in maritime navigation training.",
